@@ -11,8 +11,8 @@ from datetime import datetime, timedelta #to handle date and time
 import pytz
 import os
 
-API_KEY = '9ca2dd961a8058dd1ea98de2c5a783d7' #replace with your actual API key
-BASE_URL = 'https://api.openweathermap.org/data/2.5/weather' #base url for making API requests
+API_KEY = 'c6a801bcc176d31f6ce79f9f9ae0e8df' #replace with your actual API key
+BASE_URL = 'https://api.openweathermap.org/data/2.5/' #base url for making API requests
 
 
 #1. Fetch Current Weather Data
@@ -31,7 +31,7 @@ def get_current_weather(city):
        'country': data['sys']['country'],
        'wind_gust_dir': data['wind']['deg'],
        'pressure': data['main']['pressure'],
-       'Wind_Gust_Speed': data['wind']['speed'],
+       'wind_gust_speed': data['wind']['speed'],
 
        'clouds': data['clouds']['all'],
 
@@ -143,7 +143,7 @@ def weather_view(request):
             'MinTemp': current_weather['temp_min'],
             'MaxTemp': current_weather['temp_max'],
             'WindGustDir': compass_direction_encoded,
-            'WindGustSpeed': current_weather['Wind_Gust_Speed'],
+            'WindGustSpeed': current_weather['wind_gust_speed'],
             'Humidity': current_weather['humidity'],
             'Pressure': current_weather['pressure'],
             'Temp': current_weather['current_temp']
@@ -193,7 +193,7 @@ def weather_view(request):
             'time': datetime.now(),
             'date': datetime.now().strftime("%B %d, %Y"),
 
-            'wind': current_weather['wind_Gust_Speed'],
+            'wind': current_weather['wind_gust_speed'],
             'pressure': current_weather['pressure'],
             'visibility': current_weather['Visibility'],
 
